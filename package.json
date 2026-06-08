@@ -1,0 +1,47 @@
+{
+    "name": "express-jwt-auth",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "nodemon --exec npx tsx server.ts",
+        "build": "npx tsc",
+        "start": "node dist/server.js",
+        "test": "node --import tsx --test tests/unit/*.test.ts",
+        "typecheck": "tsc --noEmit",
+        "lint": "oxlint .",
+        "lint:fix": "oxlint . --fix",
+        "format": "prettier . --write",
+        "format:check": "prettier . --check",
+        "migrate:create": "node-pg-migrate create -m database/migrations -j ts",
+        "migrate:up": "node-pg-migrate up -m database/migrations",
+        "migrate:down": "node-pg-migrate down -m database/migrations"
+    },
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "class-validator": "^0.15.1",
+        "cookie-parser": "~1.4.4",
+        "debug": "~2.6.9",
+        "dotenv": "^17.4.2",
+        "express": "5.0.0",
+        "jsonwebtoken": "^9.0.2",
+        "morgan": "~1.9.1",
+        "pg": "^8.21.0",
+        "rate-limit-redis": "^5.0.0",
+        "redis": "^6.0.0"
+    },
+    "devDependencies": {
+        "@types/cookie-parser": "^1.4.10",
+        "@types/express": "^5.0.6",
+        "@types/jsonwebtoken": "^9.0.10",
+        "@types/morgan": "^1.9.10",
+        "@types/node": "^25.9.2",
+        "@types/pg": "^8.20.0",
+        "node-pg-migrate": "^8.0.4",
+        "nodemon": "^3.1.14",
+        "oxlint": "^1.68.0",
+        "prettier": "^3.8.3",
+        "tsx": "^4.22.4",
+        "typescript": "^6.0.3"
+    }
+}

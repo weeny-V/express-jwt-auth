@@ -1,0 +1,64 @@
+POST http://localhost:8080/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "name": "Vlad",
+  "email": "vladkruglovfencer@gmail.com",
+  "password": "StrongPass123"
+}
+
+> {% client.global.set("auth_token", response.body.data.accessToken); %}
+
+###
+POST http://localhost:8080/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "name": "Vlad",
+  "email": "example1@gmail.com",
+  "password": "StrongPass123"
+}
+
+###
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "example1@gmail.com",
+  "password": "StrongPass123"
+}
+
+> {% client.global.set("auth_token", response.body.data.accessToken); %}
+
+###
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "vladkruglovfencer@gmail.com",
+  "password": "StrongPass123"
+}
+
+> {% client.global.set("auth_token", response.body.data.accessToken); %}
+
+###
+GET http://localhost:8080/api/v1/auth/me
+Authorization: Bearer {{auth_token}}
+
+###
+POST http://localhost:8080/api/v1/auth/logout
+Authorization: Bearer {{auth_token}}
+
+###
+GET http://localhost:8080/api/v1/auth/me
+Authorization: Bearer {{auth_token}}
+
+###
+POST http://localhost:8080/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "name": "Invalid Password",
+  "email": "invalid-password@example.com",
+  "password": "12345678"
+}
